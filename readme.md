@@ -1,11 +1,10 @@
 PROCÉDURE COMPLÈTE
 Étape 1 : Créer le script de setup du frontend
 
-# Créer le fichier
+
 nano setup-frontend.sh
 
-# Copier tout le contenu du script dans l'artifact ci-dessus
-# Sauvegarder (Ctrl+X, Y, Enter)
+
 
 # Rendre exécutable
 chmod +x setup-frontend.sh
@@ -27,8 +26,8 @@ Cela va lancer :
 🔹 Frontend sur http://localhost:3000
 
 
-🛡️ CORRECTIONS DE SÉCURITÉ APPLIQUÉES
-✅ 1. Injection SQL éliminée
+ CORRECTIONS DE SÉCURITÉ APPLIQUÉES
+ 1. Injection SQL éliminée
 Avant :
 
 `SELECT id, name FROM users WHERE id = ${queryId}`
@@ -37,7 +36,7 @@ Après :
 
 {comment.content}  // Dangereux !
 
-✅ 2. Protection XSS avec DOMPurify
+ 2. Protection XSS avec DOMPurify
 Avant :
 
 {comment.content}  // Dangereux !
@@ -48,7 +47,7 @@ Après :
 dangerouslySetInnerHTML={{ __html: escapeHTML(comment.content) }}
 
 
-✅ 3. Mots de passe masqués
+ 3. Mots de passe masqués
 Avant :
 
 
@@ -61,11 +60,11 @@ Password: {u.password}  // Exposé !
 Après:
 
 
-🔒 Password hidden for security
+ Password hidden for security
 
 
 
-✅ 4. Validation des entrées
+ 4. Validation des entrées
 
 
 
@@ -78,14 +77,14 @@ if (!validateUserId(userId)) return;
 // Validation des commentaires
 if (!validateComment(comment)) return;
 
-✅ 5. API centralisée
+ 5. API centralisée
 
 
 // Configuration via .env
 const API_URL = process.env.REACT_APP_API_URL;
 ```
 
-### ✅ **6. Headers de sécurité (Nginx)**
+ **6. Headers de sécurité (Nginx)**
 - Content Security Policy
 - X-Frame-Options
 - X-XSS-Protection
@@ -102,7 +101,7 @@ frontend/
 ├── .env
 ├── package.json
 ├── src/
-│   ├── App.js ✅ SÉCURISÉ
+│   ├── App.js  SÉCURISÉ
 │   ├── components/
 │   │   ├── UserList.js
 │   │   ├── UserResult.js
@@ -150,7 +149,7 @@ Test 3 : Mots de passe (masqués)
 # Les mots de passe ne sont JAMAIS affichés
 
 
-🐳 Commandes Docker utiles
+Commandes Docker utiles
 
 
 
@@ -174,4 +173,4 @@ docker-compose up
 
 
 🎯 Résumé des améliorations
-VulnérabilitéAvantAprèsInjection SQL❌ Critique✅ CorrigéXSS❌ Critique✅ Protégé avec DOMPurifyMots de passe exposés❌ Critique✅ MasquésURL API en dur⚠️ Moyen✅ Variables d'envValidation❌ Aucune✅ Côté client + serveurHeaders sécurité❌ Aucun✅ CSP, X-Frame, etc.
+VulnérabilitéAvantAprèsInjection SQL❌ Critique✅ CorrigéXSS❌ Critique✅ Protégé avec DOMPurifyMots de passe exposés❌ Critique✅ MasquésURL API en dur⚠️ Moyen✅ Variables d'envValidation❌ Aucune✅ Côté client + serveurHeaders sécurité❌ Aucun✅ CSP, X-Frame, 
